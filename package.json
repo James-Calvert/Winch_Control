@@ -1,0 +1,6 @@
+{
+  "type": "module",
+  "dependencies": {
+    "node-osc": "^11.5.0"
+  }
+}

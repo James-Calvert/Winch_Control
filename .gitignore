@@ -1,0 +1,56 @@
+```gitignore
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python build files
+build/
+dist/
+*.egg-info/
+
+# Local application state
+state.json
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Log files
+*.log
+logs/
+
+# Node.js dependencies
+node_modules/
+
+# Debug and temporary files
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# Test and coverage output
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+```

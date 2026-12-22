@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Winch Controller</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Dynamic controller strip -->
+<div class="controllers-wrapper" id="controllersWrapper">
+
+    <!-- "Add controller" placeholder — hidden once controllers exist -->
+    <div class="add-controller-card" id="addCard">
+        <button class="add-btn" id="addBtnMain" onclick="openModal()">
+            <span class="add-icon">+</span>
+            <span class="add-label">Add Controller</span>
+        </button>
+    </div>
+
+</div>
+
+<!-- Floating add button (shown after at least one controller exists) -->
+<button class="fab" id="fab" onclick="openModal()" title="Add controller">+</button>
+
+<!-- Clear controllers button -->
+<button class="fab fab-clear" id="fabClear" onclick="clearAll()" title="Clear all controllers">✕</button>
+
+<!-- ── Modal ── -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+        <h2 class="modal-title">New Controller</h2>
+
+        <label class="modal-label">Controller name</label>
+        <input class="modal-input" id="inputName" type="text" placeholder="e.g. Winch 1" maxlength="24" />
+
+        <div class="pin-grid">
+            <div class="pin-field">
+                <label class="modal-label">Up pin (GPIO)</label>
+                <input class="modal-input pin-input" id="pinUp" type="number" placeholder="17" min="1" max="40" />
+            </div>
+            <div class="pin-field">
+                <label class="modal-label">Down pin (GPIO)</label>
+                <input class="modal-input pin-input" id="pinDown" type="number" placeholder="27" min="1" max="40" />
+            </div>
+            <div class="pin-field">
+                <label class="modal-label">Hinge Up pin (GPIO)</label>
+                <input class="modal-input pin-input" id="pinHingeUp" type="number" placeholder="13" min="1" max="40" />
+            </div>
+            <div class="pin-field">
+                <label class="modal-label">Hinge Down pin (GPIO)</label>
+                <input class="modal-input pin-input" id="pinHingeDown" type="number" placeholder="6" min="1" max="40" />
+            </div>
+        </div>
+
+        <p class="pin-note">
+            ⚠️ Up &amp; Down activate both winches lowering/lifting the painting.<br>
+            Hinge Up &amp; Hinge Down activate only the hinging winch.<br>
+            E-Stop cuts power to all outputs on this controller.
+            Pin 4 is reserved for watchdog circuit
+        </p>
+
+        <div class="modal-actions">
+            <button class="modal-cancel" onclick="closeModal()">Cancel</button>
+            <button class="modal-confirm" onclick="confirmAdd()">Add Controller</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
