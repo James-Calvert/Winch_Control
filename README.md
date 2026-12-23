@@ -246,10 +246,6 @@ The file is created/updated when controllers are added, removed, cleared, or whe
 | Bridge fails at startup | Check the bridge filename in `app.py`, Node.js installation, and ES module configuration. |
 | A controller does not move | Check pin assignments, wiring, motor driver power, emergency-stop state, and terminal output. |
 
-## License
-
-No license information was present in the supplied project files. Add a `LICENSE` file before distributing or publishing the project.
-
 ## Disclaimer
 
 This software is provided for educational and experimental purposes. It is not certified safety-control software. Users are responsible for ensuring that their hardware installation includes appropriate independent safety systems, emergency stops, overload protection and mechanical safeguards. The developers accept no responsibility for damage, injury or loss arising from the use or misuse of this software.
